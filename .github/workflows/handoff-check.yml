@@ -5,7 +5,7 @@ on: [pull_request]
 permissions:
   contents: read
 
-  jobs:
+  jobs;
     check-handoff:
       runs-on: ubuntu-latest
       steps:
