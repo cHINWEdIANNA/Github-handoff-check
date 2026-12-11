@@ -6,12 +6,12 @@ permissions:
   contents: read
 
 jobs:
-  check-handoff:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - name: Check required headings
-        run: |
+    check-handoff:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v5
+        - name: Check required headings
+          run: |
           for heading in '## Owner' '## Rollback plan'; do
             if ! grep -Fxq "$heading" handoff.md; then
               echo "::error file=handoff.md::Missing heading: $heading"
