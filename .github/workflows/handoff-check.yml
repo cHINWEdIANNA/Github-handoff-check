@@ -12,10 +12,10 @@ jobs:
         - uses: actions/checkout@v5
         - name: Check required headings
           run: |
-            for heading in '## Owner' '## Rollback plan'; dp
-              if ! grep -Fxq "$heading" handoff.md; then
-                echo "::error file=handoff.md::Missing heading: $heading"
-                exit 1
-              di
-            done
-            echo "Both required headings are present."
+          for heading in '## Owner' '## Rollback plan'; do
+            if ! grep -Fxq "$heading" handoff.md; then
+              echo "::error file=handoff.md::Missing heading: $heading"
+              exit 1
+            fi
+          done
+          echo "Both required headings are present."
