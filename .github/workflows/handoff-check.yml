@@ -1,0 +1,21 @@
+name: Handoff quality check
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+  jobs:
+    check-handoff:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v5
+        - name: Check required headings
+          run: |
+            for heading in '## Owner' '## Rollback plan'; dp
+              if ! grep -Fxq "$heading" handoff.md; then
+                echo "::error file=handoff.md::Missing heading: $heading"
+                exit 1
+              di
+            done
+            echo "Both required headings are present."
